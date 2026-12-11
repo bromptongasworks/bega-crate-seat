@@ -558,13 +558,13 @@ const soft=k=>{k=Math.min(1,Math.max(0,k));return k*k*(3-2*k);};
 function packAway(q){
   const off=soft((q-.07)/.17), on=soft((q-.8)/.15), up=off*(1-on);
   GROUND.forEach(([name,gx,gz,turn],i)=>{
-    const t=Math.min(1,Math.max(0,(q-.24-i*.105)/.14)), o=KIT[name], v=PLACES.in[name], high=CH+90;   /* lift only enough to clear the rim: the tallest piece (pot, 189) must pass under the raised lid (~660) */
+    const t=Math.min(1,Math.max(0,(q-.24-i*.105)/.14)), o=KIT[name], v=PLACES.in[name], high=CH+60;   /* lift only enough to clear the rim: the tallest piece (pot, 189) must pass under the raised lid (~660) */
     const rise=soft(t/.35), over=soft((t-.3)/.4), down=soft((t-.68)/.32);
     o.visible=true;
     o.position.set((gx+(v[0]-gx)*over)*U,(t<.68?high*rise:high+(v[1]-high)*down)*U,(gz+(-v[2]-gz)*over)*U);
     o.rotation.y=turn+(v[3]-turn)*over;
   });
-  return {az:30-18*q,el:36,d:26,t:[0,2.6,0],lid:[0,ON+up*3.4,-up*1.2],tip:0,spin:0,cup:0};
+  return {az:30-18*q,el:36,d:26,t:[0,2.6,0],lid:[0,ON+up*3.4,-up*2.4],tip:0,spin:0,cup:0};
 }
 function takeStills(){
   const ratio=renderer.getPixelRatio(); renderer.setPixelRatio(1);
